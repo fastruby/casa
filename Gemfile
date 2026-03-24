@@ -1,9 +1,18 @@
+def next?
+  File.basename(__FILE__) == "Gemfile.next"
+end
 # frozen_string_literal: true
 
 source "https://rubygems.org"
 
 ruby "3.3.10"
-gem "rails", "~> 7.2"
+gem "next_rails" # Dual-boot for Rails upgrades
+
+if next?
+  gem "rails", "~> 8.0"
+else
+  gem "rails", "~> 7.2"
+end
 
 gem "after_party" # Post-deployment tasks
 gem "amazing_print" # Easier console reading
