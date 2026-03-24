@@ -19,9 +19,15 @@ jobs:
   rspec:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        gemfile: [Gemfile, Gemfile.next]
+    name: rspec (${{ matrix.gemfile }})
     env:
       RAILS_ENV: test
       TEST_MAX_DURATION: 60
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
 
     services:
       db:
@@ -88,7 +94,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: selenium-screenshots
+          name: selenium-screenshots-${{ matrix.gemfile }}
           path: |
             ${{ github.workspace }}/tmp/capybara/*.png
             ${{ github.workspace }}/tmp/capybara/*.html
