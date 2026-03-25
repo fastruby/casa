@@ -30,7 +30,7 @@ module Casa
     config.assets.paths << Rails.root.join("app/assets/webfonts")
     config.active_storage.variant_processor = :mini_magick
     config.active_storage.content_types_to_serve_as_binary.delete("image/svg+xml")
-    config.serve_static_assets = true
+    config.public_file_server.enabled = true
 
     # to use ViewComponent previews
     config.view_component.previews.paths << "#{Rails.root.join("spec/components/previews")}"
